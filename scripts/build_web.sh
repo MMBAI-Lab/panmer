@@ -24,5 +24,14 @@ with zipfile.ZipFile('web/panmer.zip', 'w', zipfile.ZIP_DEFLATED) as z:
         if p.is_file() and '__pycache__' not in p.parts:
             z.write(p)
 PY
-python3 -c "import panmer; print(panmer.__version__)" > web/VERSION
+VER=$(python3 -c "import panmer; print(panmer.__version__)")
+echo "$VER" > web/VERSION
+
+# Stamp the version onto the assets the page loads. GitHub Pages serves them with
+# cache-control: max-age=600 under unchanging names, so without this a visitor can
+# keep an old app.js/style.css after a release. The substitutions are idempotent.
+sed -i -E "s@(href=\"style\.css)(\?v=[^\"]*)?\"@\1?v=$VER\"@g" web/index.html
+sed -i -E "s@(src=\"app\.js)(\?v=[^\"]*)?\"@\1?v=$VER\"@g" web/index.html
+sed -i -E "s@(new URL\('worker\.js)(\?v=[^']*)?'@\1?v=$VER'@g" web/app.js
+
 du -sh web/pyodide web/panmer.zip

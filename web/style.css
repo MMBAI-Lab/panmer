@@ -81,7 +81,10 @@ nav.tabs button[aria-selected="true"]:hover { color: #fff; }
 #workbench { padding: 14px 0 32px; }
 /* the documentation pane and the results both flow with the page, so a long oligo
    table or a long figure simply continues downwards instead of being boxed in */
-#results { margin-top: 14px; }
+/* give the results card real height even when the library is short, and let it keep
+   growing with the content below the fold */
+#results { margin-top: 14px; min-height: 74vh; display: flex; flex-direction: column; }
+#results > .panel { flex: 1 1 auto; }
 .drawer { max-height: none; }
 
 .panel {

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=59"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panmer"
+version = "0.1.0"
+description = "Equal-length oligonucleotide libraries that cover every k-mer, with positional control and modified bases (modXNA)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+panmer = "panmer.cli:main"
+
+[tool.setuptools]
+packages = ["panmer"]
+
+[tool.setuptools.package-data]
+panmer = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

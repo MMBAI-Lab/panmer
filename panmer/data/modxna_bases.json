@@ -1,0 +1,1591 @@
+{
+ "source": "https://modxna.chpc.utah.edu/catalog/",
+ "retrieved": "2026-10-10",
+ "bases": [
+  {
+   "code": "1DP",
+   "parent": "A",
+   "name": "N1-deaza-adenosine-5′-monophosphate",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "A6A",
+   "parent": "A",
+   "name": "N6-acetyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "BII",
+   "parent": "A",
+   "name": "Inosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "C6A",
+   "parent": "A",
+   "name": "N6-carbamoylmethyladenine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "CTA",
+   "parent": "A",
+   "name": "cyclic N6-threonylcarbamoyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "DMA",
+   "parent": "A",
+   "name": "2,8-dimethyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "G6A",
+   "parent": "A",
+   "name": "N6-glycinylcarbamoyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "E6A",
+   "parent": "A",
+   "name": "N-ethylpiperidine-6’triazole modified adenine",
+   "notes": "+1 charge",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "E7A",
+   "parent": "A",
+   "name": "N-ethylpiperidine-7’-EAA triazole modified adenine",
+   "notes": "+1 charge",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "F6A",
+   "parent": "A",
+   "name": "N6-formyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "H6A",
+   "parent": "A",
+   "name": "N6-hydroxynorvalylcarbamoyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "HNA",
+   "parent": "A",
+   "name": "6-hydroxyaminopurine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "HMA",
+   "parent": "A",
+   "name": "N6-hydroxymethyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "HTA",
+   "parent": "A",
+   "name": "Hydroxy-N6-threonylcarbamoyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "I6A",
+   "parent": "A",
+   "name": "N6-isopentenyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "IGA",
+   "parent": "A",
+   "name": "Isoguanosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "IOA",
+   "parent": "A",
+   "name": "N6-(cis-hydroxyisopentenyl)adenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M1A",
+   "parent": "A",
+   "name": "1-methyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M2A",
+   "parent": "A",
+   "name": "2-methyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M3A",
+   "parent": "A",
+   "name": "3-methyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M4A",
+   "parent": "A",
+   "name": "4-methyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M6A",
+   "parent": "A",
+   "name": "N6,N6-dimethyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M7A",
+   "parent": "A",
+   "name": "7-methyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M8A",
+   "parent": "A",
+   "name": "8-methyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "MIA",
+   "parent": "A",
+   "name": "2-methylthio-N6-isopentenyl-adenosine-5′-monophosphate",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "MSA",
+   "parent": "A",
+   "name": "2-methylthio-N6-methyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "MTA",
+   "parent": "A",
+   "name": "2-methylthio cyclic N6-threonylcarbamoyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M1I",
+   "parent": "A",
+   "name": "1-methylinosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M3I",
+   "parent": "A",
+   "name": "3-methylhypoxyanthine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M7I",
+   "parent": "A",
+   "name": "7-methylhypoxanthine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "N1A",
+   "parent": "A",
+   "name": "N1-protonated adenosine",
+   "notes": "+1 charge",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "N2A",
+   "parent": "A",
+   "name": "2-aminoadenine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "N6A",
+   "parent": "A",
+   "name": "N6-methyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "NHA",
+   "parent": "A",
+   "name": "2-amino-6-hydroxyaminopurine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "S6A",
+   "parent": "A",
+   "name": "2-methylthio-N6-(cis-hydroxyisopentenyl) adenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "SIA",
+   "parent": "A",
+   "name": "2-methylthio-N6-isopentenyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": "MIA"
+  },
+  {
+   "code": "SHA",
+   "parent": "A",
+   "name": "2-methylthio-N6-hydroxynorvalylcarbamoyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "STA",
+   "parent": "A",
+   "name": "2-methylthio-N6-threonylcarbamoyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "T6A",
+   "parent": "A",
+   "name": "N6-methyl-N6-threonylcarbamoyladenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "TCA",
+   "parent": "A",
+   "name": "N6-threonylcarbamoyladenosine-5′-monophosphate",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "TMA",
+   "parent": "A",
+   "name": "2- methylthiomethylenethio-N6-isopentenyl-adenosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "TMB",
+   "parent": "A",
+   "name": "TMB",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "TMC",
+   "parent": "A",
+   "name": "TMC",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "TIA",
+   "parent": "A",
+   "name": "N2-trans-isosafrole-dA-adduct",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "5FC",
+   "parent": "C",
+   "name": "5-fluorocytidine 5′-(dihydrogen phosphate)",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "A4C",
+   "parent": "C",
+   "name": "N4-acetylcytidine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "B5C",
+   "parent": "C",
+   "name": "5-bromocytidine 5′-(dihydrogen phosphate)",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "BIC",
+   "parent": "C",
+   "name": "isocytidine-5′-monophosphate",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "BPC",
+   "parent": "C",
+   "name": "agmatidine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "C5C",
+   "parent": "C",
+   "name": "5-carboxylcytosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "E3C",
+   "parent": "C",
+   "name": "3-ethylcytosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "F5C",
+   "parent": "C",
+   "name": "5-formylcytosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "G5C",
+   "parent": "C",
+   "name": "5-glucosylmethylcytosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "H5C",
+   "parent": "C",
+   "name": "5-hydroxymethylcytosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "K2C",
+   "parent": "C",
+   "name": "2-lysidine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M2C",
+   "parent": "C",
+   "name": "2-O-methylcytosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M3C",
+   "parent": "C",
+   "name": "3-methylcytosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M4C",
+   "parent": "C",
+   "name": "N4,N4-dimethylcytidine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M5C",
+   "parent": "C",
+   "name": "5’-methylcytidine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "N3C",
+   "parent": "C",
+   "name": "N3-protonated cytidine",
+   "notes": "Charge +1",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "N4C",
+   "parent": "C",
+   "name": "N4-methylcytosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "N5C",
+   "parent": "C",
+   "name": "5-nitrocytidine 5′-(dihydrogen phosphate)",
+   "notes": "Charge +1",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "NEC",
+   "parent": "C",
+   "name": "3,N4-ethenocytosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "O5C",
+   "parent": "C",
+   "name": "5-hydroxycytidine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "PPC",
+   "parent": "C",
+   "name": "6’-phenylpyrrolo-cytosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "RYC",
+   "parent": "C",
+   "name": "5′-3,6-dihydrocytidylic acid",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "S2C",
+   "parent": "C",
+   "name": "2-thiocytidine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "FMC",
+   "parent": "C",
+   "name": "FMC",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": "F5C"
+  },
+  {
+   "code": "FRC",
+   "parent": "C",
+   "name": "5-Formyl dC III CE",
+   "notes": "",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "FQC",
+   "parent": "C",
+   "name": "Ac-5-Me-dC-CE",
+   "notes": "",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "FSC",
+   "parent": "C",
+   "name": "5-Formyl-dC-CE",
+   "notes": "",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "FUC",
+   "parent": "C",
+   "name": "5-Hydroxymethyl-dC II-CE",
+   "notes": "",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "FVC",
+   "parent": "C",
+   "name": "5-I-dC-CE",
+   "notes": "5′-Dimethoxytrityl-N-benzoyl-5-iodo-2′-deoxyCytidine,3′-[(2-cyanoethyl)-(N,N-diisopropyl)]-phosphoramidite",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "FWC",
+   "parent": "C",
+   "name": "5-Br-dC-CE",
+   "notes": "5′-Dimethoxytrityl-N-benzoyl-5-bromo-2′-deoxyCytidine,3′-[(2-cyanoethyl)-(N,N-diisopropyl)]-phosphoramidite",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "FYC",
+   "parent": "C",
+   "name": "5-Carboxy-dC-CE",
+   "notes": "5′-Dimethoxytrityl-N-benzoyl-5-ethylcarboxy-2′-deoxyCytidine,3′-[(2-cyanoethyl)-(N,N-diisopropyl)]-phosphoramidite",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "FZC",
+   "parent": "C",
+   "name": "5-Hydroxymethyl-dC-CE",
+   "notes": "5′-Dimethoxytrityl-N-benzoyl-5-cyanoethoxy-methyl-2′-deoxyCytidine,3′-[(2-cyanoethyl)-(N,N-diisopropyl)]-phosphoramidite",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "FTC",
+   "parent": "C",
+   "name": "5-Me-dC-CE",
+   "notes": "5′-Dimethoxytrityl-N-benzoyl-5-methyl-2′-deoxyCytidine,3′-[(2-cyanoethyl)-(N,N-diisopropyl)]-phosphoramidite",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "TIG",
+   "parent": "G",
+   "name": "N2-trans-isosafrole-dG-adduct",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "1NE",
+   "parent": "G",
+   "name": "1,N2-ethenoguanine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "2NE",
+   "parent": "G",
+   "name": "N2,3-ethenoguanine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "2MG",
+   "parent": "G",
+   "name": "N2,N2-dimethylguanosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "7MG",
+   "parent": "G",
+   "name": "N2,7-dimethylguanosine",
+   "notes": "+1 charge",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "8OG",
+   "parent": "G",
+   "name": "8-oxoguanine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "ADG",
+   "parent": "G",
+   "name": "7-amido-7-deazaguanosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "BGM",
+   "parent": "G",
+   "name": "8-bromo-2′-deoxyguanosine-5′-monophosphate",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "BQG",
+   "parent": "G",
+   "name": "BQG",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": "QUE"
+  },
+  {
+   "code": "C7G",
+   "parent": "G",
+   "name": "7-cyano-7-carbaguanine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "CEG",
+   "parent": "G",
+   "name": "N2-carboxyethylguanine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "ISG",
+   "parent": "G",
+   "name": "Iso-guanine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M1G",
+   "parent": "G",
+   "name": "1-methylguanine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M2G",
+   "parent": "G",
+   "name": "2-methylguanine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M3G",
+   "parent": "G",
+   "name": "3-methylguanine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M6G",
+   "parent": "G",
+   "name": "6-O-methylguanine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M7G",
+   "parent": "G",
+   "name": "7-methylguanine",
+   "notes": "+1 charge",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "NMG",
+   "parent": "G",
+   "name": "NMG",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": "PQG"
+  },
+  {
+   "code": "PQG",
+   "parent": "G",
+   "name": "7-aminomethyl-7-carbaguanine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "TMG",
+   "parent": "G",
+   "name": "N2,N2,7-trimethylguanosine",
+   "notes": "+1 charge",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "ACG",
+   "parent": "G",
+   "name": "archaeosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "WYB",
+   "parent": "G",
+   "name": "wybutosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "HWB",
+   "parent": "G",
+   "name": "hydroxywybutosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "IPG",
+   "parent": "G",
+   "name": "peroxywybutosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "OHW",
+   "parent": "G",
+   "name": "undermodified hydroxywybutosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "OMW",
+   "parent": "G",
+   "name": "methylated undermodified hydroxywybutosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "PYW",
+   "parent": "G",
+   "name": "wybutosine[C15(S)]-5′-monophosphate",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "IMG",
+   "parent": "G",
+   "name": "wyosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "IG2",
+   "parent": "G",
+   "name": "isowyosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "I4G",
+   "parent": "G",
+   "name": "4-demethylwyosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "MWG",
+   "parent": "G",
+   "name": "methylwyosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "YW5",
+   "parent": "G",
+   "name": "7-aminocarboxypropylwyosine methyl ester",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "YW7",
+   "parent": "G",
+   "name": "7-aminocarboxypropylwyosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "YW8",
+   "parent": "G",
+   "name": "7-aminocarboxypropyl-demethylwyosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "QUE",
+   "parent": "G",
+   "name": "queuosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "EOQ",
+   "parent": "G",
+   "name": "epoxyqueuosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "GAQ",
+   "parent": "G",
+   "name": "galactosyl-queuosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "GLQ",
+   "parent": "G",
+   "name": "glutamyl-queuosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "MQG",
+   "parent": "G",
+   "name": "mannosyl-queuosine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "XAN",
+   "parent": "G",
+   "name": "Xantine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "BRG",
+   "parent": "G",
+   "name": "8-Br-dG-CE Phosphoramidite",
+   "notes": "",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "BSG",
+   "parent": "A",
+   "name": "8-Amino-dA-CE Phosphoramidite",
+   "notes": "",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "BTH",
+   "parent": "G",
+   "name": "7-Deaza-8-aza-dG-CE Phosphoramidite",
+   "notes": "",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "BTG",
+   "parent": "G",
+   "name": "7-deaza-dG-CE",
+   "notes": "",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "BUG",
+   "parent": "G",
+   "name": "8-Amino-dG-CE",
+   "notes": "5′-Dimethoxytrityl-N2,N8-bis(dimethylaminomethylidine)-8-amino-2′-deoxyGuanosine,3′-[(2-cyanoethyl)-(N,N-diisopropyl)]-phosphoramidite",
+   "protected": true,
+   "duplicate_of": null
+  },
+  {
+   "code": "APT",
+   "parent": "T",
+   "name": "alpha-putrescinylthymine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "DHT",
+   "parent": "T",
+   "name": "5,6-dihydrothymine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M3T",
+   "parent": "T",
+   "name": "3-methylthymine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "O4T",
+   "parent": "T",
+   "name": "O(4)-methylthymine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "5BU",
+   "parent": "U",
+   "name": "5-bromo-uridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "6BU",
+   "parent": "U",
+   "name": "6-bromo-uridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "I6U",
+   "parent": "U",
+   "name": "6-iodouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "I5U",
+   "parent": "U",
+   "name": "5-iodouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "5CU",
+   "parent": "U",
+   "name": "5-cyanomethyluridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "SSU",
+   "parent": "U",
+   "name": "2-thiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "5SU",
+   "parent": "U",
+   "name": "5-methyl-2-thiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "CGU",
+   "parent": "U",
+   "name": "5-carboxymethylaminomethyl-2-geranylthiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "C5U",
+   "parent": "U",
+   "name": "5-carboxymethyluridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "CHU",
+   "parent": "U",
+   "name": "5-carboxyhydroxymethyluridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "CMU",
+   "parent": "U",
+   "name": "5-carbamoylmethyluridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "CNU",
+   "parent": "U",
+   "name": "5-carboxymethylaminomethyl-2-thiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "COU",
+   "parent": "U",
+   "name": "5-carboxymethylaminomethyluridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "CSU",
+   "parent": "U",
+   "name": "5-carboxymethyl-2-thiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "FDU",
+   "parent": "U",
+   "name": "5’-fluoro-uridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "FHU",
+   "parent": "U",
+   "name": "(5S,6R)-5-fluoro-6-hydroxy-pseudouridine-5′-monophosphate",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "GSU",
+   "parent": "U",
+   "name": "2-geranylthiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "H5U",
+   "parent": "U",
+   "name": "5-hydroxyuridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "HMU",
+   "parent": "U",
+   "name": "5-(carboxyhydroxymethyl)uridine methyl ester",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "HOU",
+   "parent": "U",
+   "name": "5-carbamoylhydroxymethyluridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "BNC",
+   "parent": "U",
+   "name": "BNC",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "BOC",
+   "parent": "U",
+   "name": "BOC",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "INU",
+   "parent": "U",
+   "name": "5-(isopentenylaminomethyl)uridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "ISU",
+   "parent": "U",
+   "name": "5-(isopentenylaminomethyl)-2-thiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M3U",
+   "parent": "U",
+   "name": "3-methyluridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M5U",
+   "parent": "U",
+   "name": "5-methyluridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M6U",
+   "parent": "U",
+   "name": "uracil-6-ylacetic acid: DNAmod",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "MCU",
+   "parent": "U",
+   "name": "5-methoxycarbonylmethyluridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "MGU",
+   "parent": "U",
+   "name": "5-methylaminomethyl-2-geranylthiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "MMU",
+   "parent": "U",
+   "name": "5-methoxycarbonylmethyl-2-thiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "MNU",
+   "parent": "U",
+   "name": "5-methylaminomethyluridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "MOU",
+   "parent": "U",
+   "name": "5-methoxyuridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "MSU",
+   "parent": "U",
+   "name": "5-methylaminomethyl-2-thiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "N3U",
+   "parent": "U",
+   "name": "3-(3-amino-3-carboxypropyl)uridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "N5U",
+   "parent": "U",
+   "name": "5-aminomethyluridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "NCD",
+   "parent": "U",
+   "name": "3-(3-amino-3-carboxypropyl)-5,6-dihydrouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "NGU",
+   "parent": "U",
+   "name": "5-aminomethyl-2-geranylthiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "NMU",
+   "parent": "U",
+   "name": "5-carbamoylmethyl-2-thiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "NSU",
+   "parent": "U",
+   "name": "5-aminomethyl-2-thiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "O5U",
+   "parent": "U",
+   "name": "uridine 5-oxyacetic acid",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "OMU",
+   "parent": "U",
+   "name": "uridine 5-oxyacetic acid methyl ester",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "S2U",
+   "parent": "U",
+   "name": "2’-thiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": "SSU"
+  },
+  {
+   "code": "S4U",
+   "parent": "U",
+   "name": "4-thiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "T5U",
+   "parent": "U",
+   "name": "5-taurinomethyluridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "TSU",
+   "parent": "U",
+   "name": "5-taurinomethyl-2-thiouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "B8N",
+   "parent": "U",
+   "name": "(2~{R})-2-azanyl-4-[5-[(2~{S},3~{R},4~{S},5~{R})-3,4-bis(oxidanyl)-5-(phosphonooxymethyl)oxolan-2-yl]-3-methyl-2,6-bis(oxidanylidene)pyrimidin-1-yl]butanoic acid",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": "MCY"
+  },
+  {
+   "code": "BDD",
+   "parent": "U",
+   "name": "Dihydrouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M5D",
+   "parent": "U",
+   "name": "5-methyldihydrouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "PUU",
+   "parent": "U",
+   "name": "Pseudouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "C3Y",
+   "parent": "U",
+   "name": "3-(3-amino-3-carboxypropyl)pseudouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "MCY",
+   "parent": "U",
+   "name": "1-methyl-3-(3-amino-3-carboxypropyl)pseudouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M1Y",
+   "parent": "U",
+   "name": "1-methylpseudouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "M3Y",
+   "parent": "U",
+   "name": "3-methylpseudouridine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "GXT",
+   "parent": "U",
+   "name": "GXT",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "GYT",
+   "parent": "U",
+   "name": "GYT",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "TIP",
+   "parent": "U",
+   "name": "Tipiracil",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "SFF",
+   "parent": "U",
+   "name": "Saflufenacil",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "OAU",
+   "parent": "U",
+   "name": "Orotic acid",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "OBU",
+   "parent": "U",
+   "name": "Orotate",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "EMU",
+   "parent": "U",
+   "name": "Emivirine",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "PVU",
+   "parent": "U",
+   "name": "6-methyl-2-thiouracil",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "PSU",
+   "parent": "U",
+   "name": "6-ethyl-2-thiouracil",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "PTU",
+   "parent": "U",
+   "name": "6-propyl-2-thiouracil",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "PWU",
+   "parent": "U",
+   "name": "6-butyl-2-thiouracil",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "5NU",
+   "parent": "U",
+   "name": "5-nitrouracil",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "RAU",
+   "parent": "U",
+   "name": "5-cyclohexane-uracil",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "RBU",
+   "parent": "U",
+   "name": "5-phenyl-uracil",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "RCU",
+   "parent": "U",
+   "name": "p-methylphenyl-5-uracil",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "RDU",
+   "parent": "U",
+   "name": "p-ethylphenyl-5-uracil",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "REU",
+   "parent": "U",
+   "name": "p-propyl phenyl-5 uracil",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "RFU",
+   "parent": "U",
+   "name": "C=4",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  },
+  {
+   "code": "RGU",
+   "parent": "U",
+   "name": "C=5",
+   "notes": "",
+   "protected": false,
+   "duplicate_of": null
+  }
+ ],
+ "review": "2026-10-11, RDKit on catalog SDFs. protected: synthesis phosphoramidite with protecting groups (benzoyl/acetyl/dmf/acetal) that are absent from a deprotected oligo. duplicate_of: identical structure to another entry with the same parent. BSG moved from G to A. DTT is canonical thymine (catalog names it \"Cytidine\")."
+}

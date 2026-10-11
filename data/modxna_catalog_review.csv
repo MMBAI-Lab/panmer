@@ -1,0 +1,15 @@
+code,section,issue,evidence,panmer_action
+DTT,T,"Named ""Cytidine"" but the structure is thymine (canonical DNA T)","SDF graph = 5-methyluracil, identical to M5U",treated as canonical T (not a modification)
+BSG,G,"""8-Amino-dA-CE"" is an adenine derivative listed under G","SDF: 6-amino purine (no O6), 8-amino, both amines dmf-protected",parent set to A; flagged protected
+FYC,C,"""5-Carboxy-dC-CE"" structure is identical to FWC (5-Br-dC-CE)",identical heavy-atom graph incl. stereo; contains Br and no carboxyl,flagged protected
+T6A,A,"""N6-methyl-N6-threonylcarbamoyl"" has the same heavy-atom graph as TCA (no extra methyl)",same graph as TCA ignoring stereo; stereo differs,kept
+M6U,U,"""uracil-6-ylacetic acid"" structure identical to OAU (orotic acid)",identical graph incl. stereo; names imply a CH2 difference,kept
+S2U,U,"""2'-thiouridine"" (sugar position) but base fragment identical to SSU (2-thiouridine)",identical graph incl. stereo,duplicate_of SSU
+SIA,A,Same compound as MIA,identical graph incl. stereo; RMSD 0.000 A,duplicate_of MIA
+FMC,C,Unnamed; same structure as F5C (5-formylcytosine),identical graph incl. stereo,duplicate_of F5C
+BQG,G,Unnamed; same structure as QUE (queuosine),identical graph incl. stereo,duplicate_of QUE
+NMG,G,Unnamed; same structure as PQG (7-aminomethyl-7-carbaguanine),identical graph incl. stereo,duplicate_of PQG
+B8N,U,Same structure as MCY,identical graph incl. stereo,duplicate_of MCY
+IGA/ISG,A/G,Isoguanine listed under both A and G,identical graph incl. stereo,kept both (different canonical partner under Panmer's pairing rule)
+DHT/M5D,T/U,Same base (5-methyl-dihydrouracil) under T and U; stereo differs,same graph ignoring stereo,kept both
+"FRC,FQC,FSC,FUC,FVC,FWC,FYC,FZC,FTC,BRG,BSG,BTH,BTG,BUG",C/G/A,"Synthesis phosphoramidites carrying protecting groups (N-benzoyl, N-acetyl, dmf, acetal, cyclic carbamate) that are removed on deprotection; N4/N2 protection blocks Watson-Crick pairing",SDF structures,flagged protected; excluded from default presets

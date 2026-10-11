@@ -30,6 +30,15 @@ def main(argv=None):
     _common(d)
     d.add_argument('--core', type=int, required=True)
     d.add_argument('--seed', type=int, default=0)
+    d.add_argument('--segments', action='store_true',
+                   help='recombine segments to reach the independent bound')
+    d.add_argument('--gc-min', type=float, help='minimum GC %% of the core')
+    d.add_argument('--gc-max', type=float, help='maximum GC %% of the core')
+    d.add_argument('--max-run', type=int, help='maximum homopolymer run')
+    d.add_argument('--max-selfcomp', type=int, help='maximum self-complementary stretch')
+    d.add_argument('--replica-of', metavar='FILE',
+                   help='reference library: put every k-mer in a different helical position')
+    d.add_argument('--effort', type=float, default=1.0, help='annealing budget (default 1.0)')
     d.add_argument('--format', choices=['fasta', 'csv', 'json', 'modxna'], default='fasta')
     e = sub.add_parser('estimate', help='count classes and oligos without designing')
     _common(e)
@@ -44,7 +53,14 @@ def main(argv=None):
         p['core'] = args.core
         print(json.dumps(estimate(p), indent=1))
     elif args.cmd == 'design':
-        p.update(core=args.core, seed=args.seed)
+        p.update(core=args.core, seed=args.seed, segmented=args.segments,
+                 effort=args.effort,
+                 constraints=dict(gc_min=args.gc_min, gc_max=args.gc_max,
+                                  max_homopolymer=args.max_run,
+                                  max_selfcomp=args.max_selfcomp))
+        if args.replica_of:
+            with open(args.replica_of) as f:
+                p['replica_of'] = f.read().splitlines()
         r = run_design(p)
         if args.format == 'json':
             print(json.dumps(r, indent=1))

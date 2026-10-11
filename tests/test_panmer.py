@@ -181,3 +181,64 @@ def test_api_roundtrip():
 def test_api_reports_errors():
     out = json.loads(call('design', json.dumps(dict(alphabet=dict(preset='DNA'), k=11, core=20))))
     assert not out['ok'] and 'exceed' in out['error']
+
+
+# ---------------------------------------------------------------- segments / constraints / replica
+
+from panmer.fragments import Constraints, segments_from_master  # noqa: E402
+
+
+def test_segments_cover_each_class_once():
+    lib = design(DNA, 6, 16, seed=0)
+    segs = segments_from_master(DNA, lib.master, 6)
+    seen = []
+    for s in segs:
+        for j in range(len(s) - 5):
+            seen.append(canonical_class(DNA, s[j:j + 6]))
+    assert len(seen) == len(set(seen)) == counts(DNA, 6)[2]
+
+
+@pytest.mark.parametrize('k,p', [(4, 14), (6, 16)])
+def test_segmented_design_reaches_independent_bound(k, p):
+    lib = design(DNA, k, p, segmented=True, seed=0)
+    b = lib.stats['bounds']
+    assert lib.stats['n_oligos'] == b['independent']
+    assert lib.stats['mode'] == 'segments'
+    r = analyze(DNA, [DNA.decode(o) for o in lib.oligos], k, 'GC')
+    assert r['missing'] == 0
+
+
+def test_segmented_hexamers_match_hexabc():
+    """190 oligos in ~30 segments with 10 redundant windows: the deposited hexABC figures."""
+    lib = design(DNA, 6, 16, segmented=True, seed=0)
+    assert lib.stats['n_oligos'] == 190
+    assert lib.stats['redundancy'] == 10
+    assert 10 <= lib.stats['n_segments'] <= 60
+
+
+def test_hard_constraints_are_satisfied():
+    cons = Constraints(gc_min=0.2, gc_max=0.8, max_homopolymer=4, max_selfcomp=4)
+    lib = design(DNA, 4, 14, constraints=cons, seed=0, effort=2.0)
+    assert lib.stats['violations'] == 0
+    r = analyze(DNA, [DNA.decode(o) for o in lib.oligos], 4, 'GC')
+    assert r['missing'] == 0
+    assert max(o['max_selfcomp'] for o in r['per_oligo']) <= 4
+    assert max(o['max_homopolymer'] for o in r['per_oligo']) <= 4
+    assert 0.2 <= min(o['gc'] for o in r['per_oligo'])
+    assert max(o['gc'] for o in r['per_oligo']) <= 0.8
+
+
+def test_replica_of_miniabc_has_no_positional_overlap():
+    from panmer.analyze import positional_overlap
+    mini = [x['sequence'] for x in read_csv('miniABC_library.csv')]
+    lib = design(DNA, 4, 14, replica_of=mini, seed=0, effort=2.0)
+    assert lib.stats['replica_collisions'] == 0
+    got = [DNA.decode(o) for o in lib.oligos]
+    assert positional_overlap(DNA, got, mini, 4) == 0
+    assert analyze(DNA, got, 4, 'GC')['missing'] == 0
+
+
+def test_replica_accepts_cores_as_reference():
+    cores = [x['core14'] for x in read_csv('miniABC_library.csv')]
+    lib = design(DNA, 4, 14, replica_of=cores, seed=1)
+    assert lib.stats['replica_collisions'] == 0

@@ -18,6 +18,15 @@ covering the 2080 hexanucleotides).
 - **Design.** Panmer builds a reverse-complement-complete master sequence (the
   [Orenstein & Shamir 2013](https://doi.org/10.1093/bioinformatics/btt230) algorithm) and
   tiles it into cores of fixed length. Each core is flanked by a clamp (`GC…GC` by default).
+- **Two strategies.** *Single master*: one reverse-complement-complete master cut into
+  overlapping cores. *Segments*: the master is cut at its repeated windows into independent
+  walks, which simulated annealing recombines — this reaches the absolute minimum number of
+  oligos. For k=6 with 16-bp cores it gives **190 oligos in ~31 segments with 10 redundant
+  windows: exactly the deposited hexABC figures**, which a single master cannot produce.
+- **Hard constraints.** GC range, homopolymer run and self-complementary stretch, enforced on
+  every oligo.
+- **Replica mode.** Given a reference library, Panmer builds an equivalent one that places
+  every k-mer in a *different* helical position — an independent replica for MD.
 - **Two lower bounds.** Panmer reports both bounds on the number of oligos:
   - the independent-fragment bound, ⌈N_k/σ⌉;
   - the single-master tiling bound, ⌈L\*_k/σ⌉.
@@ -74,6 +83,14 @@ panmer design -k 4 --core 14 --mods M6A,M5C,8OG --max-mods 1 --format modxna
 
 # analyse an existing library (FASTA or one oligo per line)
 panmer analyze -k 4 --clamp GC my_library.fasta
+
+# minimal hexamer library: 190 oligos, not the 195 a single master needs
+panmer design -k 6 --core 16 --segments
+
+# a replica of miniABC with no k-mer in its original helical position,
+# and no self-complementary stretch longer than 4 bp
+panmer design -k 4 --core 14 --replica-of miniABC.fasta \
+    --max-selfcomp 4 --max-run 4 --gc-min 20 --gc-max 80 --effort 2
 ```
 
 Formats: `fasta`, `csv`, `json`, `modxna`. Design is deterministic for a given `--seed`.
@@ -129,14 +146,16 @@ out two kinds of entry, which can be included with `include_protected=True` and
 With these exclusions there are 108 DNA modifications and 174 RNA modifications.
 `data/modxna_catalog_review.csv` lists the catalogue issues found.
 
-The modXNA export follows the input format of the modXNA test suite (`BACKBONE SUGAR BASE`,
-e.g. `DPO DC2 M6A`). **It is a draft pending validation with the modXNA developers.**
+The modXNA export writes the triplet `BACKBONE SUGAR BASE` (e.g. `DPO DC2 M6A`). Panmer only
+ever changes the base, so the backbone and sugar fragments are always the canonical DNA
+(`DPO DC2`) or RNA (`RPO RC3`) ones, and the residue is named after the base fragment. The GC
+clamp keeps every terminal residue canonical.
 
 ## Development
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install pytest
-.venv/bin/python -m pytest              # 44 tests, < 1 s
+.venv/bin/python -m pytest              # 51 tests, < 10 s
 scripts/build_web.sh                    # self-hosted Pyodide + panmer.zip into web/
 ```
 
@@ -144,7 +163,8 @@ The tests reproduce the following:
 
 - the O&S optimal master lengths: 142 k-mers for k=4, 2140 for k=6 and 33262 for k=8;
 - the published miniABC library, which tiles from its 146-nt master;
-- the deposited hexABC library: 2090 windows, 10 redundant;
+- the deposited hexABC library: 2090 windows, 10 redundant, and the segment engine
+  independently reaching the same 190 oligos;
 - the closed-form class counts, checked against brute force on alphabets with and without
   fixed points and modifications.
 
@@ -152,7 +172,7 @@ Repository layout:
 
 | path | content |
 |---|---|
-| `panmer/` | the package: `alphabet`, `kmers`, `design`, `analyze`, `export`, `api`, `cli` |
+| `panmer/` | the package: `alphabet`, `kmers`, `design`, `fragments`, `analyze`, `export`, `api`, `cli` |
 | `tests/` | pytest suite |
 | `web/` | static front end. Python runs in the browser via Pyodide, so no data leave the user's machine. |
 | `data/` | published libraries (miniABC, hexABC), the modXNA catalogue and derived tables |
@@ -160,12 +180,8 @@ Repository layout:
 
 ## Status
 
-Version 0.1.0 includes design (single master, tiled), analysis, estimates and the
-FASTA/CSV/modXNA exports. Planned next:
-
-- multi-segment designs, which reach the independent bound;
-- hard constraints: GC range, homopolymer runs, self-complementarity;
-- **replica mode**: an equivalent library with every k-mer in a different helical position.
+Version 0.2.0 includes both design strategies (single master and segments), hard
+constraints, replica mode, analysis, estimates and the FASTA/CSV/modXNA exports.
 
 ## Citation
 

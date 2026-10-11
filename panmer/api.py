@@ -6,6 +6,7 @@ from .alphabet import PRESETS, modxna, modxna_catalog
 from .analyze import analyze
 from .design import design
 from .export import oligo_rows, to_csv, to_fasta, to_modxna
+from .fragments import Constraints
 from .kmers import counts
 
 MAX_KMERS = 2_000_000       # keeps a browser tab responsive
@@ -34,16 +35,30 @@ def estimate(p):
                 feasible=n_k <= MAX_KMERS and sigma > 0)
 
 
+def _constraints(p):
+    c = p.get('constraints') or {}
+    pct = lambda v: None if v in (None, '') else float(v) / 100.0
+    num = lambda v: None if v in (None, '') else int(v)
+    return Constraints(gc_min=pct(c.get('gc_min')), gc_max=pct(c.get('gc_max')),
+                       max_homopolymer=num(c.get('max_homopolymer')),
+                       max_selfcomp=num(c.get('max_selfcomp')))
+
+
 def run_design(p):
     est = estimate(p)
     if not est['feasible']:
         raise ValueError(f'{est["n_kmers"]:,} k-mers exceed the browser limit '
                          f'({MAX_KMERS:,}); lower k, the number of modifications or max_mods.')
     a = make_alphabet(p['alphabet'])
+    ref = p.get('replica_of') or None
+    if ref:
+        ref = [s.strip() for s in ref if s.strip() and not s.startswith('>')]
     lib = design(a, int(p['k']), int(p['core']), p.get('clamp', 'GC'),
-                 _max_mods(p), int(p.get('seed', 0)))
+                 _max_mods(p), int(p.get('seed', 0)),
+                 segmented=bool(p.get('segmented')), constraints=_constraints(p),
+                 replica_of=ref, effort=float(p.get('effort', 1.0)))
     return dict(version=__version__, params=p, estimate=est, stats=lib.stats,
-                master=a.decode(lib.master), oligos=oligo_rows(lib),
+                master=a.decode(lib.master), segments=lib.segments, oligos=oligo_rows(lib),
                 fasta=to_fasta(lib), csv=to_csv(lib),
                 modxna=to_modxna(lib) if a.mods else None)
 

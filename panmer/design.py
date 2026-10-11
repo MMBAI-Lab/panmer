@@ -107,6 +107,7 @@ class Library:
     n_palindromes: int
     n_classes: int
     stats: dict = field(default_factory=dict)
+    segments: list = field(default_factory=list)
 
     @property
     def sigma(self):
@@ -123,7 +124,20 @@ def bounds(n_classes, master_kmers, sigma):
     return dict(independent=-(-n_classes // sigma), tiled=-(-master_kmers // sigma))
 
 
-def design(alpha, k, core, clamp='GC', max_mods=None, seed=0):
+def design(alpha, k, core, clamp='GC', max_mods=None, seed=0, segmented=False,
+           constraints=None, replica_of=None, effort=1.0):
+    """Design a library.
+
+    segmented   -- cut the master into segments and recombine them (reaches the
+                   independent bound ceil(N/sigma); the tiled master cannot).
+    constraints -- fragments.Constraints: GC range, homopolymer run, self-complementarity.
+                   Implies segmented, since a single master cannot be re-cut.
+    replica_of  -- oligos (or cores) of a reference library: the result avoids placing any
+                   k-mer in a positional class it occupies there.
+    effort      -- scales the annealing budget.
+    """
+    from .fragments import (Constraints, Scorer, optimise_restarts, reference_positions,
+                            segments_from_master)
     if core < k:
         raise ValueError('core must be at least k')
     clamp_t = alpha.encode(clamp) if isinstance(clamp, str) else tuple(clamp)
@@ -132,13 +146,43 @@ def design(alpha, k, core, clamp='GC', max_mods=None, seed=0):
     if not all(ok):
         raise RuntimeError(f'augmented graph is not valid (balanced, rc, connected) = {ok}')
     master = paired_euler(alpha, mult, seed)
-    cores = tile(master, core, k)
     n_k, n_pal, n_cls = counts(alpha, k, max_mods)
-    lib = Library(alpha, k, core, clamp_t, max_mods, seed, master, cores, n_k, n_pal, n_cls)
-    sigma = lib.sigma
+    sigma = core - k + 1
     master_kmers = len(master) - k + 1
+    bnd = bounds(n_cls, master_kmers, sigma)
+
+    cons = constraints or Constraints()
+    ref_d = None
+    if replica_of is not None:
+        from .analyze import split_clamp
+        ref = [alpha.encode(o) if isinstance(o, str) else tuple(o) for o in replica_of]
+        ref = [o if len(o) == core else split_clamp(alpha, o, clamp_t) for o in ref]
+        ref_d = reference_positions(alpha, ref, k)
+    use_segments = segmented or cons.active() or ref_d is not None
+
+    segs = []
+    if use_segments:
+        scorer = Scorer(alpha, k, core, clamp_t, cons, ref_d)
+        segs = segments_from_master(alpha, master, k)
+        iters = int(max(60_000, 400 * master_kmers) * effort)
+        segs = optimise_restarts(alpha, segs, scorer, k, restarts=max(1, int(4 * effort)),
+                                 seed=seed, iters=iters, bound=bnd['independent'],
+                                 time_limit=60 * effort)
+        cores = [c for s in segs for c in scorer.cores(s)]
+    else:
+        cores = tile(master, core, k)
+
+    lib = Library(alpha, k, core, clamp_t, max_mods, seed, master, cores, n_k, n_pal, n_cls,
+                  segments=[alpha.decode(s) for s in segs])
     lib.stats = dict(master_nt=len(master), master_kmers=master_kmers,
                      n_oligos=len(cores), windows=len(cores) * sigma,
-                     redundancy=len(cores) * sigma - n_cls,
-                     bounds=bounds(n_cls, master_kmers, sigma))
+                     redundancy=len(cores) * sigma - n_cls, bounds=bnd,
+                     mode='segments' if use_segments else 'tiled',
+                     n_segments=len(segs) or None)
+    if use_segments and (cons.active() or ref_d is not None):
+        sc = [scorer.score(s) for s in segs]
+        if cons.active():
+            lib.stats['violations'] = sum(x[1] for x in sc)
+        if ref_d is not None:
+            lib.stats['replica_collisions'] = sum(x[2] for x in sc)
     return lib

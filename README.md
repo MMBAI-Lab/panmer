@@ -163,8 +163,8 @@ The tests reproduce the following:
 
 - the O&S optimal master lengths: 142 k-mers for k=4, 2140 for k=6 and 33262 for k=8;
 - the published miniABC library, which tiles from its 146-nt master;
-- the deposited hexABC library: 2090 windows, 10 redundant, and the segment engine
-  independently reaching the same 190 oligos;
+- the deposited hexABC library: 2090 windows, 10 redundant, the segment engine independently
+  reaching the same 190 oligos, and its exact decomposition into 30 overlap chains (CP-SAT);
 - the closed-form class counts, checked against brute force on alphabets with and without
   fixed points and modifications.
 
@@ -176,7 +176,7 @@ Repository layout:
 | `tests/` | pytest suite |
 | `web/` | static front end. Python runs in the browser via Pyodide, so no data leave the user's machine. |
 | `data/` | published libraries (miniABC, hexABC), the modXNA catalogue and derived tables |
-| `src/` | research scripts |
+| `src/` | research scripts, including the CP-SAT minimum path cover of hexABC |
 
 ## Status
 

@@ -242,3 +242,26 @@ def test_replica_accepts_cores_as_reference():
     cores = [x['core14'] for x in read_csv('miniABC_library.csv')]
     lib = design(DNA, 4, 14, replica_of=cores, seed=1)
     assert lib.stats['replica_collisions'] == 0
+
+
+def test_hexabc_minimum_path_cover_is_30_segments():
+    """The deposited hexABC cores decompose into exactly 30 overlap chains (CP-SAT)."""
+    pytest.importorskip('ortools')
+    import sys
+    sys.path.insert(0, os.path.join(HERE, '..', 'src'))
+    from hexabc_segmentos_cpsat import min_path_cover
+    cores = [r['core_16bp'] for r in read_csv('hexABC_sequences.csv')]
+    r = min_path_cover(cores, time_limit=120)
+    assert r['status'] == 'OPTIMAL'
+    assert r['segments'] == r['lower_bound'] == 30
+    assert (r['n_arcs'], r['n_pairs']) == (414, 207)
+
+
+def test_miniabcprime2_fixes_the_selfcomplementary_defect():
+    rows = read_csv('miniABCprime2_library.csv')
+    r = analyze(DNA, [x['watson'] for x in rows], 4, 'GC')
+    assert (len(rows), r['missing'], r['redundancy']) == (13, 0, 7)
+    assert max(o['max_selfcomp'] for o in r['per_oligo']) <= 4
+    mini = [x['sequence'] for x in read_csv('miniABC_library.csv')]
+    from panmer.analyze import positional_overlap
+    assert positional_overlap(DNA, [x['watson'] for x in rows], mini, 4) == 0

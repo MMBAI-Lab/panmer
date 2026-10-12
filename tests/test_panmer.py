@@ -39,16 +39,29 @@ def test_dna_class_counts(k, n):
 
 
 SELF = custom('self', {'A': 'T', 'T': 'A', 'C': 'G', 'G': 'C', 'X': 'X'})
+# two self-complementary letters: the case where |Pi_k| needs the |Fix(pi)| factor and not
+# just a non-emptiness test (k=3 gives 12 palindromes, not 6)
+SELF2 = custom('self2', {'A': 'T', 'T': 'A', 'C': 'G', 'G': 'C', 'X': 'X', 'Y': 'Y'})
 MOD2 = with_mods('DNA', [('M6A', 'A'), ('M5C', 'C')])
 
 
 @pytest.mark.parametrize('alpha,k,m', [
     (DNA, 4, None), (DNA, 5, None), (SELF, 3, None), (SELF, 4, None),
+    (SELF2, 3, None), (SELF2, 4, None), (SELF2, 5, None),
     (MOD2, 4, 0), (MOD2, 4, 1), (MOD2, 4, 2), (MOD2, 5, 1), (MOD2, 3, None),
     (custom('selfmod', {'A': 'T', 'T': 'A', 'C': 'G', 'G': 'C', 'X': 'X'}, modified='X'), 5, 1),
 ])
 def test_counts_match_brute_force(alpha, k, m):
     assert counts(alpha, k, m) == brute(alpha, k, m)
+
+
+def test_palindrome_count_scales_with_the_number_of_fixed_points():
+    """|Pi_k| = |Sigma|^(k//2) * |Fix(pi)| for odd k, so two fixed points double it."""
+    assert counts(SELF, 3)[1] == 5 ** 1 * 1
+    assert counts(SELF2, 3)[1] == 6 ** 1 * 2
+    assert counts(SELF2, 5)[1] == 6 ** 2 * 2
+    assert counts(SELF2, 4)[1] == 6 ** 2          # even k does not involve Fix(pi)
+    assert counts(DNA, 3)[1] == 0                 # no fixed points, no odd palindromes
 
 
 def test_enumerate_respects_max_mods():

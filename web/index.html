@@ -464,12 +464,9 @@ lower bound for that core length and the per-oligo metrics. Example
 <h2 id="doc-repro">Reproducibility</h2>
 <p>Every parameter is stored in the page address; <b>Copy reproducible link</b> adds
 <code>run=1</code> so that opening the link re-runs the design. Results also carry the Panmer
-version. The same engine is available as a command-line tool and Python package:</p>
-<pre>panmer design -k 4 --core 14 --format fasta
-panmer estimate -k 4 --core 14 --mods M6A,M5C --max-mods 1
-panmer analyze -k 4 --clamp GC my_library.fasta
-panmer design -k 6 --core 16 --segments
-panmer design -k 4 --core 14 --replica-of miniABC.fasta --max-selfcomp 4 --effort 2</pre>
+version, and <b>JSON (all results)</b> downloads the complete record of a run, including
+its parameters. Design is deterministic for a given seed, so the same parameters always give
+the same library.</p>
 
 <h2 id="doc-cite">Citation and licence</h2>
 <p>A manuscript describing Panmer is in preparation. Please cite

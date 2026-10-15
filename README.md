@@ -5,7 +5,9 @@ together cover **every k-mer** of an alphabet on both strands. The libraries are
 molecular dynamics. They can include modified bases from
 [modXNA](https://modxna.chpc.utah.edu/), so they can be simulated directly with AMBER-modXNA.
 
-Web app (in preparation): <https://danslab.xyz/panmer>
+Panmer is a web application: <https://danslab.xyz/panmer>. Everything runs in the browser
+(Python compiled to WebAssembly through Pyodide), with no installation, login or server-side
+computation. This repository holds the engine, its tests and the static front end.
 
 Panmer turns the design procedure behind two Ascona B-DNA Consortium libraries into a
 general tool:
@@ -36,8 +38,8 @@ covering the 2080 hexanucleotides).
 - **General alphabets.** An alphabet is any symbol set with a complementarity involution
   π (π∘π = id). π may have fixed points, i.e. self-complementary letters.
 - **Modified bases.** Each modification always sits opposite its canonical partner:
-  A\*–T (or A\*–U in RNA), C\*–G, G\*–C, T\*–A and U\*–A. An optional cap `max_mods` limits
-  the number of modified base pairs per k-mer.
+  A\*–T (or A\*–U in RNA), C\*–G, G\*–C, T\*–A and U\*–A. An optional cap limits the number of
+  modified base pairs per k-mer.
 - **Analysis.** Paste an existing library to get:
   - coverage, missing classes and redundancy;
   - the positional class of every k-mer;
@@ -46,7 +48,7 @@ covering the 2080 hexanucleotides).
 ### Units
 
 Following Orenstein & Shamir, a sequence's length is counted in **k-mers**: a sequence of
-*t* k-mers has *t + k − 1* nucleotides. Panmer reports both (`master_kmers`, `master_nt`).
+*t* k-mers has *t + k − 1* nucleotides. Panmer reports both.
 
 ### Notation for modified bases
 
@@ -61,57 +63,10 @@ Sequences are written 5'→3' on one strand:
 The reverse complement swaps `[X]` ↔ `{X}`. For example, `GC[M6A]T{8OG}AGC` has the
 reverse complement `GCT[8OG]A{M6A}GC`.
 
-## Installation
-
-Python ≥ 3.10, no dependencies.
-
-```bash
-pip install git+https://github.com/MMBAI-Lab/panmer.git
-```
-
-## Command line
-
-```bash
-# miniABC-like library: tetranucleotides, 14-bp cores, GC clamps
-panmer design -k 4 --core 14 --format fasta
-
-# how big would a library with modifications be? (no design, instant)
-panmer estimate -k 4 --core 14 --mods M6A,M5C,8OG --max-mods 1
-
-# design it and export the modXNA build script + AMBER residue sequences
-panmer design -k 4 --core 14 --mods M6A,M5C,8OG --max-mods 1 --format modxna
-
-# analyse an existing library (FASTA or one oligo per line)
-panmer analyze -k 4 --clamp GC my_library.fasta
-
-# minimal hexamer library: 190 oligos, not the 195 a single master needs
-panmer design -k 6 --core 16 --segments
-
-# a replica of miniABC with no k-mer in its original helical position,
-# and no self-complementary stretch longer than 4 bp
-panmer design -k 4 --core 14 --replica-of miniABC.fasta \
-    --max-selfcomp 4 --max-run 4 --gc-min 20 --gc-max 80 --effort 2
-```
-
-Formats: `fasta`, `csv`, `json`, `modxna`. Design is deterministic for a given `--seed`.
-
-## Python
-
-```python
-from panmer import DNA, design, analyze, modxna
-
-lib = design(DNA, k=4, core=14, clamp='GC', seed=0)
-lib.stats          # n_oligos=13, master_kmers=142, redundancy=7, bounds={...}
-
-alpha = modxna('DNA', ['M6A', 'M5C'])
-lib = design(alpha, k=4, core=14, max_mods=1)
-analyze(alpha, [alpha.decode(o) for o in lib.oligos], k=4, max_mods=1)['missing']  # 0
-```
-
 ## How large can a library be?
 
 The number of classes grows as Σ_{j≤m} C(k,j)·4^{k−j}·(2M)^j, where M is the number of
-modified bases and m is `max_mods`. The table gives the largest M that keeps the library
+modified bases and m is the cap on modifications per k-mer. The table gives the largest M that keeps the library
 under **2000 oligos** (in parentheses: under 200).
 
 | k | core 14 | core 16 | core 18 | core 20 | core 22 |
@@ -136,8 +91,7 @@ Notes on the table:
 
 `panmer/data/modxna_bases.json` is a snapshot of the A, C, G, T and U base modifications in
 the [modXNA catalogue](https://modxna.chpc.utah.edu/catalog/). By default the presets leave
-out two kinds of entry, which can be included with `include_protected=True` and
-`include_duplicates=True`:
+out two kinds of entry, which the catalogue drawer of the app can bring back:
 
 - **Protected phosphoramidites (`-CE`).** These carry synthesis protecting groups, which are
   not present in a deprotected oligo.
@@ -153,10 +107,14 @@ clamp keeps every terminal residue canonical.
 
 ## Development
 
+The Python package in `panmer/` is the engine the web app runs; it is not distributed on its
+own.
+
 ```bash
 python3 -m venv .venv && .venv/bin/pip install pytest
-.venv/bin/python -m pytest              # 51 tests, < 10 s
+.venv/bin/python -m pytest              # test suite, < 10 s
 scripts/build_web.sh                    # self-hosted Pyodide + panmer.zip into web/
+scripts/serve.py                        # serve web/ locally with the right MIME types
 ```
 
 The tests reproduce the following:
@@ -172,7 +130,7 @@ Repository layout:
 
 | path | content |
 |---|---|
-| `panmer/` | the package: `alphabet`, `kmers`, `design`, `fragments`, `analyze`, `export`, `api`, `cli` |
+| `panmer/` | the engine: `alphabet`, `kmers`, `design`, `fragments`, `analyze`, `export`, `api` (the entry points the web worker calls) |
 | `tests/` | pytest suite |
 | `web/` | static front end. Python runs in the browser via Pyodide, so no data leave the user's machine. |
 | `data/` | published libraries (miniABC, hexABC), the modXNA catalogue and derived tables |
@@ -181,7 +139,8 @@ Repository layout:
 ## Status
 
 Version 0.2.0 includes both design strategies (single master and segments), hard
-constraints, replica mode, analysis, estimates and the FASTA/CSV/modXNA exports.
+constraints, replica mode, analysis, estimates and the FASTA/CSV/JSON/modXNA exports, all
+from the web interface.
 
 ## Citation
 

@@ -278,3 +278,32 @@ def test_miniabcprime2_fixes_the_selfcomplementary_defect():
     mini = [x['sequence'] for x in read_csv('miniABC_library.csv')]
     from panmer.analyze import positional_overlap
     assert positional_overlap(DNA, [x['watson'] for x in rows], mini, 4) == 0
+
+
+def test_phase_obstruction():
+    """Re-cutting at phase s keeps a k-mer's positional class iff 2j = -(s+1) (mod sigma):
+    one offset for odd sigma; two for even sigma and odd s, none for even s. The check
+    s=0 -> j=5 cannot tell this from the wrong sign 2j = s-1, so test s=1 -> j=10 too."""
+    for sigma in range(2, 20):
+        for s in range(1, sigma):
+            kept = [j for j in range(sigma)
+                    if abs(2 * j - (sigma - 1)) == abs(2 * ((j + s) % sigma) - (sigma - 1))]
+            assert kept == [j for j in range(sigma) if (2 * j + s + 1) % sigma == 0]
+            assert len(kept) == (1 if sigma % 2 else 2 * (s % 2))
+    assert [j for j in range(11) if (2 * j + 1 + 1) % 11 == 0] == [10]
+
+
+def test_master_length_with_fixed_points():
+    """The augmentation adds sum_{t|k} c_t Q_t edges, Q_t = primitive palindromes of length t,
+    c_t = t/2 for even t and t for odd t. For DNA only even t count (O&S); with a
+    self-complementary letter odd t count too: k=3 gives 69 k-mers, not (125+0)/2."""
+    alphabets = [DNA, SELF, SELF2, custom('s3', {'A': 'T', 'T': 'A', 'X': 'X', 'Y': 'Y', 'Z': 'Z'}),
+                 custom('allfix', {'X': 'X', 'Y': 'Y'})]
+    for alpha in alphabets:
+        for k in range(1, 7):
+            q = {}
+            for t in (d for d in range(1, k + 1) if k % d == 0):
+                q[t] = counts(alpha, t)[1] - sum(q[u] for u in q if t % u == 0)
+            delta = sum((t // 2 if t % 2 == 0 else t) * q[t] for t in q)
+            assert sum(augmented_edges(alpha, k).values()) == len(alpha) ** k + delta
+    assert design(SELF, 3, 13, seed=0).stats['master_kmers'] == 69

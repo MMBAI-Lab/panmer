@@ -184,7 +184,8 @@ def test_api_roundtrip():
                                                     k=3, core=12, max_mods=1, seed=1))))
     assert out['ok'], out
     res = out['result']
-    assert res['modxna'].count('modxna') >= 1 and 'DPO DC2 M6A' in res['modxna']
+    assert set(res) >= {'fasta', 'csv', 'oligos'} and 'modxna' not in res   # sequences only
+    assert '[M6A]' in res['fasta'] or '{M6A}' in res['fasta']
     back = json.loads(call('analyze', json.dumps(dict(alphabet=dict(nucleic='DNA', mods=['M6A']),
                                                       k=3, max_mods=1,
                                                       oligos=[o['watson'] for o in res['oligos']]))))

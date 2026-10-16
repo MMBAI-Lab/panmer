@@ -3,7 +3,10 @@
 **Pan-** (all) + **-mer**: Panmer designs libraries of equal-length oligonucleotides that
 together cover **every k-mer** of an alphabet on both strands. The libraries are built for
 molecular dynamics. They can include modified bases from
-[modXNA](https://modxna.chpc.utah.edu/), so they can be simulated directly with AMBER-modXNA.
+[modXNA](https://modxna.chpc.utah.edu/), which provides AMBER parameters for every one of them.
+
+Panmer delivers **sequences only** (FASTA, CSV and a full JSON record). Building the duplex
+structures, topologies and force-field parameters for simulation is left to the user.
 
 Panmer is a web application: <https://danslab.xyz/panmer>. Everything runs in the browser
 (Python compiled to WebAssembly through Pyodide), with no installation, login or server-side
@@ -100,10 +103,8 @@ out two kinds of entry, which the catalogue drawer of the app can bring back:
 With these exclusions there are 108 DNA modifications and 174 RNA modifications.
 `data/modxna_catalog_review.csv` lists the catalogue issues found.
 
-The modXNA export writes the triplet `BACKBONE SUGAR BASE` (e.g. `DPO DC2 M6A`). Panmer only
-ever changes the base, so the backbone and sugar fragments are always the canonical DNA
-(`DPO DC2`) or RNA (`RPO RC3`) ones, and the residue is named after the base fragment. The GC
-clamp keeps every terminal residue canonical.
+The modification codes used in the sequences are the modXNA residue names. With the default
+GC clamp, modified bases never sit at the oligo ends.
 
 ## Development
 
@@ -139,8 +140,8 @@ Repository layout:
 ## Status
 
 Version 0.2.0 includes both design strategies (single master and segments), hard
-constraints, replica mode, analysis, estimates and the FASTA/CSV/JSON/modXNA exports, all
-from the web interface.
+constraints, replica mode, analysis, estimates and the FASTA/CSV/JSON exports, all from the
+web interface.
 
 ## Citation
 

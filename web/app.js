@@ -320,10 +320,11 @@ function renderDesign(r, link) {
   const st = r.stats, p = r.params, b = st.bounds;
   const tag = `panmer_k${p.k}_core${p.core}_seed${p.seed}${st.mode === 'segments' ? '_seg' : ''}`;
   const gap = b.tiled - b.independent;
+  const hasMods = r.estimate.n_mod_symbols > 0;
   const rows = r.oligos.map((o) => `<tr><td>${esc(o.id)}</td><td class="seq">${esc(o.watson)}</td>` +
     `<td class="num">${o.gc_core}</td><td class="num">${o.max_homopolymer}</td>` +
     `<td class="num ${o.max_selfcomp >= 6 ? 'flag' : ''}">${o.max_selfcomp}</td>` +
-    (r.modxna ? `<td class="num">${o.n_mod_pairs}</td>` : '') + '</tr>').join('');
+    (hasMods ? `<td class="num">${o.n_mod_pairs}</td>` : '') + '</tr>').join('');
   $('#results').innerHTML = `
   <div class="panel">
     <h2>Library</h2>
@@ -342,11 +343,10 @@ function renderDesign(r, link) {
       <button class="btn small" data-dl="fasta">FASTA</button>
       <button class="btn ghost small" data-dl="csv">CSV</button>
       <button class="btn ghost small" data-dl="json">JSON (all results)</button>
-      ${r.modxna ? '<button class="btn ghost small" data-dl="modxna">modXNA build script</button>' : ''}
       <button class="btn ghost small" id="copylink">Copy reproducible link</button>
     </div>
     <div class="tablewrap"><table>
-      <thead><tr><th>id</th><th>Watson 5′→3′</th><th>GC core %</th><th>max run</th><th>max self-compl.</th>${r.modxna ? '<th>mod. pairs</th>' : ''}</tr></thead>
+      <thead><tr><th>id</th><th>Watson 5′→3′</th><th>GC core %</th><th>max run</th><th>max self-compl.</th>${hasMods ? '<th>mod. pairs</th>' : ''}</tr></thead>
       <tbody>${rows}</tbody></table></div>
     <h3>${st.mode === 'segments' ? `Segments (${fmt(st.n_segments)})` : `Master sequence (${fmt(st.master_nt)} nt)`}</h3>
     <div class="seqbox">${st.mode === 'segments' ? r.segments.map((x, i) => `${i + 1}. ${esc(x)}`).join('<br>') : esc(r.master)}</div>
@@ -354,7 +354,7 @@ function renderDesign(r, link) {
   </div>`;
   const files = {
     fasta: [`${tag}.fasta`, r.fasta], csv: [`${tag}.csv`, r.csv, 'text/csv'],
-    json: [`${tag}.json`, JSON.stringify(r, null, 1), 'application/json'], modxna: [`${tag}_modxna.sh`, r.modxna],
+    json: [`${tag}.json`, JSON.stringify(r, null, 1), 'application/json'],
   };
   for (const btn of $('#results').querySelectorAll('[data-dl]')) btn.onclick = () => download(...files[btn.dataset.dl]);
   $('#copylink').onclick = async (ev) => {

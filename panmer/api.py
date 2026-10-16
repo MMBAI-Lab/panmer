@@ -1,11 +1,11 @@
-"""JSON-in / JSON-out entry points used by the web front end (Pyodide) and the CLI."""
+"""JSON-in / JSON-out entry points called by the web front end (Pyodide Web Worker)."""
 import json
 
 from . import __version__
 from .alphabet import PRESETS, modxna, modxna_catalog
 from .analyze import analyze
 from .design import design
-from .export import oligo_rows, to_csv, to_fasta, to_modxna
+from .export import oligo_rows, to_csv, to_fasta
 from .fragments import Constraints
 from .kmers import counts
 
@@ -59,8 +59,7 @@ def run_design(p):
                  replica_of=ref, effort=float(p.get('effort', 1.0)))
     return dict(version=__version__, params=p, estimate=est, stats=lib.stats,
                 master=a.decode(lib.master), segments=lib.segments, oligos=oligo_rows(lib),
-                fasta=to_fasta(lib), csv=to_csv(lib),
-                modxna=to_modxna(lib) if a.mods else None)
+                fasta=to_fasta(lib), csv=to_csv(lib))
 
 
 def run_analyze(p):

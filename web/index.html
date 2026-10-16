@@ -16,7 +16,7 @@
 <header class="top">
   <div class="wrap">
     <h1 class="brand">pan<span>mer</span></h1>
-    <p class="tagline">Equal-length oligonucleotide libraries that cover every k-mer on both strands — canonical or with modXNA modified bases — ready for molecular dynamics.</p>
+    <p class="tagline">Equal-length oligonucleotide libraries that cover every k-mer on both strands — canonical or with modXNA modified bases — for molecular dynamics.</p>
   </div>
 </header>
 
@@ -222,8 +222,9 @@ Ascona B-DNA Consortium libraries <a href="https://doi.org/10.1093/nar/gkz905">m
 (13 × 18-mers, all 136 tetranucleotides) and
 <a href="https://doi.org/10.1038/s41467-026-74390-5">hexABC</a> (190 × 20-mers, all 2080
 hexanucleotides). Panmer can include modified bases from
-<a href="https://modxna.chpc.utah.edu/catalog/">modXNA</a>, so every library can be simulated
-directly with AMBER-modXNA.</p>
+<a href="https://modxna.chpc.utah.edu/catalog/">modXNA</a>, which provides AMBER parameters for
+every one of them. Panmer delivers sequences only: building the duplex structures, topologies
+and parameters for simulation is up to you.</p>
 
 <p>Everything runs in your browser (Python compiled to WebAssembly). Nothing you enter is sent
 anywhere. There is no login and no registration, and the site sets no cookies; page views
@@ -308,7 +309,7 @@ minimum possible redundancy.</p>
 <table>
 <thead><tr><th>parameter</th><th>meaning</th></tr></thead>
 <tbody>
-<tr><td>Nucleic acid</td><td>DNA (A, C, G, T) or RNA (A, C, G, U). Sets the canonical alphabet, the partner of modified adenines (T or U) and the backbone/sugar used in the modXNA export.</td></tr>
+<tr><td>Nucleic acid</td><td>DNA (A, C, G, T) or RNA (A, C, G, U). Sets the canonical alphabet and the partner of modified adenines (T or U).</td></tr>
 <tr><td>Modified bases</td><td>Any subset of the modXNA base modifications. Select whole families (A*, C*, G*, T*, U*) or individual fragments; the list can be filtered by code or name.</td></tr>
 <tr><td>Max modified base pairs per k-mer</td><td>Only k-mers with at most this many modified positions are required. Keeps libraries with many modifications at a simulable size (see <a href="#doc-size">size</a>).</td></tr>
 <tr><td><i>k</i></td><td>Length of the words to cover (4 = tetranucleotides, 6 = hexanucleotides).</td></tr>
@@ -422,15 +423,12 @@ hidden by default and can be shown with the checkboxes under the list:</p>
       family.</li>
 </ul>
 
-<h3>modXNA export</h3>
-<p>With modifications, <b>modXNA build script</b> downloads a shell script that builds one
-AMBER residue library per modified base (modXNA input <code>BACKBONE SUGAR BASE</code>, e.g.
-<code>DPO DC2 M6A</code>) and lists the residue sequence of both strands of every oligo:</p>
-<pre>echo "DPO DC2 M6A" &gt; M6A.in
-$MODXNA -i M6A.in -m M6A
-…
-# panmer_001 W: DG5 DC DA DA DA DC DT DC DG DT M5C DG DG DT H5C DC DG DC3</pre>
-<p>With a GC clamp, modified bases never sit at the oligo ends.</p>
+<h3>From sequences to simulations</h3>
+<p>Panmer outputs sequences only (FASTA, CSV and the full JSON record). Building the duplexes,
+topologies and force-field parameters is left to your own tools; for the modified bases,
+<a href="https://modxna.chpc.utah.edu/">modXNA</a> provides AMBER parameters for every entry
+in the catalogue. The modification codes in the sequences are the modXNA residue names, and
+with a GC clamp modified bases never sit at the oligo ends.</p>
 
 <h2 id="doc-size">How large can a library be?</h2>
 <p>With M selected modifications and at most m per k-mer, the number of k-mers is

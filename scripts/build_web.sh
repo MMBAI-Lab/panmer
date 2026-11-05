@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
+# SPDX-License-Identifier: MIT
 # Build the static web app in web/: self-hosted Pyodide core + zipped panmer package.
 # Usage: scripts/build_web.sh            (then serve web/ with any static server)
 set -euo pipefail

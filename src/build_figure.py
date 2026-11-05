@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
+# SPDX-License-Identifier: MIT
+
 """
 Generate the parameter figure for the web app: a double-stranded oligo drawn as a
 flattened helix (two antiparallel backbones in antiphase, with a rung per base pair),

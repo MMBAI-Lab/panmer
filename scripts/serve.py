@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
+# SPDX-License-Identifier: MIT
+
 """Local static server for web/ with the MIME types Pyodide needs (.mjs, .wasm).
 Usage: python3 scripts/serve.py [port]"""
 import functools, http.server, mimetypes, os, sys

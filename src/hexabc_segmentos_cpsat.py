@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
+# SPDX-License-Identifier: MIT
+
 """
 Exact minimum number of segments of the deposited hexABC library.
 

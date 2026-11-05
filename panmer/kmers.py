@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
+# SPDX-License-Identifier: MIT
+
 """k-mer enumeration and exact class counts, optionally with at most m modified positions."""
 import itertools
 import math

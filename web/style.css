@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
+   SPDX-License-Identifier: MIT */
 /* Panmer — matches the DansLab palette (web-danslab/app/globals.css).
    Dark by default; light via [data-theme="light"] (shared localStorage key "theme"). */
 :root, :root[data-theme="dark"] {

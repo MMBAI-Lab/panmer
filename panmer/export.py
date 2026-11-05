@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
+# SPDX-License-Identifier: MIT
+
 """Export: FASTA and CSV. Panmer outputs sequences only; structures, topologies and
 force-field parameters are left to the user's own simulation tools."""
 import csv

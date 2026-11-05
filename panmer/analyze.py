@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
+# SPDX-License-Identifier: MIT
+
 """
 Analysis of an existing library: k-mer coverage, redundancy, positional classes and
 sequence-quality metrics.

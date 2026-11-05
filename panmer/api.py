@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
+# SPDX-License-Identifier: MIT
+
 """JSON-in / JSON-out entry points called by the web front end (Pyodide Web Worker)."""
 import json
 

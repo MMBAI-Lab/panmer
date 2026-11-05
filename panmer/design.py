@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
+# SPDX-License-Identifier: MIT
+
 """
 Library design: RC-complete master sequence (Orenstein & Shamir 2013, generalised to an
 alphabet with a complementarity involution) and its tiling into equal-length cores.

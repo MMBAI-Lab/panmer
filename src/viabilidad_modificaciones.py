@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
+# SPDX-License-Identifier: MIT
+
 """
 Viabilidad de librerias con bases modificadas (modo "<= m modificaciones por k-mero").
 

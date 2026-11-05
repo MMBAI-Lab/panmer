@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
+# SPDX-License-Identifier: MIT
+
 """Panmer: equal-length oligonucleotide libraries that cover every k-mer."""
 __version__ = '0.2.0'
 

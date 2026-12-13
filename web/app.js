@@ -1,3 +1,4 @@
+// Authors: Pablo D. Dans, Fabiana Salazar and Marco Pasi
 // Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
 // SPDX-License-Identifier: MIT
 // Panmer front end. All computation runs in worker.js (Pyodide); this file is UI only.
@@ -41,7 +42,7 @@ const pending = new Map();
 
 function spawnWorker() {
   if (worker) worker.terminate();
-  worker = new Worker(new URL('worker.js?v=0.2.0', import.meta.url), { type: 'module' });
+  worker = new Worker(new URL('worker.js?v=1.0.0', import.meta.url), { type: 'module' });
   worker.onmessage = (ev) => {
     const d = ev.data;
     if (d.status) return onStatus(d);

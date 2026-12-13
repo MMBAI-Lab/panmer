@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use Panmer, please cite it as below, together with the works listed in the README."
+title: "Panmer"
+abstract: "Designs libraries of equal-length DNA or RNA duplexes that together cover every k-mer on both strands, for molecular dynamics. Reports the counting and tiling lower bounds on the number of oligomers, enforces sequence constraints, builds positional replicas of an existing library and supports the modified bases of modXNA. Static web app that runs entirely in the browser (Python via Pyodide)."
+type: software
+authors:
+  - family-names: "Dans"
+    given-names: "Pablo D."
+    orcid: "https://orcid.org/0000-0002-5927-372X"
+    affiliation: "Molecular Modeling, Bioinformatics and AI, Department of Biological Sciences, CENUR Litoral Norte, Universidad de la República, Salto, Uruguay; Bioinformatics Unit, Institut Pasteur de Montevideo, Montevideo, Uruguay"
+  - family-names: "Salazar"
+    given-names: "Fabiana"
+    affiliation: "Laboratorio de Química Teórica y Computacional, Facultad de Ciencias, Universidad de la República, Montevideo, Uruguay"
+  - family-names: "Pasi"
+    given-names: "Marco"
+    orcid: "https://orcid.org/0000-0001-9804-7322"
+    affiliation: "Laboratoire de Biologie et Pharmacologie Appliquée (LBPA), UMR 8113 CNRS, ENS Paris-Saclay, Université Paris-Saclay, Gif-sur-Yvette, France"
+license: MIT
+repository-code: "https://github.com/MMBAI-Lab/panmer"
+url: "https://www.danslab.xyz/apps/panmer"
+keywords:
+  - de Bruijn sequences
+  - reverse complement
+  - k-mer covering
+  - oligonucleotide library design
+  - molecular dynamics
+  - modified nucleobases
+version: "1.0.0"
+date-released: "2026-12-13"

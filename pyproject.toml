@@ -4,10 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "panmer"
-version = "0.2.0"
+version = "1.0.0"
 description = "Equal-length oligonucleotide libraries that cover every k-mer, with positional control and modified bases (modXNA)."
 readme = "README.md"
 license = {text = "MIT"}
+authors = [
+    {name = "Pablo D. Dans"},
+    {name = "Fabiana Salazar"},
+    {name = "Marco Pasi"},
+]
 requires-python = ">=3.10"
 dependencies = []
 

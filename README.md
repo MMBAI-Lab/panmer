@@ -8,7 +8,7 @@ molecular dynamics. They can include modified bases from
 Panmer delivers **sequences only** (FASTA, CSV and a full JSON record). Building the duplex
 structures, topologies and force-field parameters for simulation is left to the user.
 
-Panmer is a web application: <https://danslab.xyz/panmer>. Everything runs in the browser
+Panmer is a web application: <https://www.danslab.xyz/apps/panmer>. Everything runs in the browser
 (Python compiled to WebAssembly through Pyodide), with no installation, login or server-side
 computation. This repository holds the engine, its tests and the static front end.
 
@@ -38,8 +38,9 @@ covering the 2080 hexanucleotides).
 
   Here σ = core − k + 1 is the number of k-mer windows per core. For miniABC the two bounds
   coincide (13, 13). For hexamers they differ (190 vs 195).
-- **General alphabets.** An alphabet is any symbol set with a complementarity involution
-  π (π∘π = id). π may have fixed points, i.e. self-complementary letters.
+- **General alphabets.** The engine treats an alphabet as any symbol set with a
+  complementarity involution π (π∘π = id), which may have fixed points, i.e.
+  self-complementary letters. The app offers DNA and RNA, with or without modified bases.
 - **Modified bases.** Each modification always sits opposite its canonical partner:
   A\*–T (or A\*–U in RNA), C\*–G, G\*–C, T\*–A and U\*–A. An optional cap limits the number of
   modified base pairs per k-mer.
@@ -134,18 +135,27 @@ Repository layout:
 | `panmer/` | the engine: `alphabet`, `kmers`, `design`, `fragments`, `analyze`, `export`, `api` (the entry points the web worker calls) |
 | `tests/` | pytest suite |
 | `web/` | static front end. Python runs in the browser via Pyodide, so no data leave the user's machine. |
-| `data/` | published libraries (miniABC, hexABC), the modXNA catalogue and derived tables |
-| `src/` | research scripts, including the CP-SAT minimum path cover of hexABC |
+| `scripts/` | `build_web.sh` assembles the app in `web/`; `serve.py` serves it locally |
+| `data/` | published libraries (miniABC, hexABC), the miniABC replica, the modXNA catalogue and derived tables |
+| `src/` | the analyses behind the derived tables (CP-SAT minimum path cover of hexABC, library sizes with modified bases) and the generator of the figure in the app |
 
 ## Status
 
-Version 0.2.0 includes both design strategies (single master and segments), hard
+Version 1.0.0 includes both design strategies (single master and segments), hard
 constraints, replica mode, analysis, estimates and the FASTA/CSV/JSON exports, all from the
-web interface.
+web interface. See the [changelog](CHANGELOG.md).
+
+## Authors
+
+Pablo D. Dans (Universidad de la República and Institut Pasteur de Montevideo, Uruguay),
+Fabiana Salazar (Universidad de la República, Uruguay) and Marco Pasi (ENS Paris-Saclay,
+France).
 
 ## Citation
 
-A manuscript is in preparation. Until then, please cite:
+A manuscript describing Panmer is in preparation (Dans, Salazar and Pasi). Until it is
+published, please cite the software (see [CITATION.cff](CITATION.cff) or GitHub's "Cite this
+repository") together with:
 
 - Orenstein & Shamir, *Bioinformatics* 29:i71 (2013), doi:10.1093/bioinformatics/btt230
 - Dans et al., *Nucleic Acids Res.* 47:11090 (2019), doi:10.1093/nar/gkz905
@@ -154,5 +164,6 @@ A manuscript is in preparation. Until then, please cite:
 ## License
 
 Code: [MIT](LICENSE), copyright (C) 2026 Dr Pablo D. Dans, DansLab,
-[www.danslab.xyz](https://www.danslab.xyz); every source file carries a copyright and SPDX
-header. Libraries generated with Panmer: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[www.danslab.xyz](https://www.danslab.xyz); every source file carries its authors, the
+copyright and an SPDX header. Libraries generated with Panmer:
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

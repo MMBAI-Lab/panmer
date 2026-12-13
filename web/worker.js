@@ -1,3 +1,4 @@
+// Authors: Pablo D. Dans, Fabiana Salazar and Marco Pasi
 // Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
 // SPDX-License-Identifier: MIT
 // Panmer compute worker: self-hosted Pyodide + the panmer package (panmer.zip).

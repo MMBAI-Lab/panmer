@@ -9,3 +9,15 @@ dist/
 web/pyodide/
 web/panmer.zip
 web/VERSION
+
+# internal working material, kept out of the public repository
+docs/
+figures/
+src/build_docx.py
+src/build_tech.py
+src/build_manuscript_docx.py
+src/rc_library_generalizado.py
+data/generalizacion_*.csv
+data/miniABCprime_library.csv
+data/miniABCprime.fasta
+data/tetranucleotide_position_map.csv

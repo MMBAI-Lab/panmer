@@ -1,5 +1,7 @@
 # Panmer
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25170399.svg)](https://doi.org/10.5281/zenodo.25170399)
+
 **Pan-** (all) + **-mer**: Panmer designs libraries of equal-length oligonucleotides that
 together cover **every k-mer** of an alphabet on both strands. The libraries are built for
 molecular dynamics. They can include modified bases from
@@ -154,8 +156,10 @@ France).
 ## Citation
 
 A manuscript describing Panmer is in preparation (Dans, Salazar and Pasi). Until it is
-published, please cite the software (see [CITATION.cff](CITATION.cff) or GitHub's "Cite this
-repository") together with:
+published, please cite the software, archived at Zenodo:
+doi:[10.5281/zenodo.25170399](https://doi.org/10.5281/zenodo.25170399) (all versions; each
+release also has its own DOI). See [CITATION.cff](CITATION.cff) or GitHub's "Cite this
+repository", and cite it together with:
 
 - Orenstein & Shamir, *Bioinformatics* 29:i71 (2013), doi:10.1093/bioinformatics/btt230
 - Dans et al., *Nucleic Acids Res.* 47:11090 (2019), doi:10.1093/nar/gkz905

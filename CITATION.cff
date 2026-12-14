@@ -18,6 +18,7 @@ authors:
 license: MIT
 repository-code: "https://github.com/MMBAI-Lab/panmer"
 url: "https://www.danslab.xyz/apps/panmer"
+doi: "10.5281/zenodo.25170399"
 keywords:
   - de Bruijn sequences
   - reverse complement

@@ -1,4 +1,3 @@
-// Authors: Pablo D. Dans, Fabiana Salazar and Marco Pasi
 // Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
 // SPDX-License-Identifier: MIT
 // Panmer front end. All computation runs in worker.js (Pyodide); this file is UI only.

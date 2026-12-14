@@ -1,5 +1,4 @@
 #!/bin/bash
-# Authors: Pablo D. Dans, Fabiana Salazar and Marco Pasi
 # Copyright (C) 2026 Dr Pablo D. Dans, DansLab, www.danslab.xyz
 # SPDX-License-Identifier: MIT
 # Build the static web app in web/: self-hosted Pyodide core + zipped panmer package.

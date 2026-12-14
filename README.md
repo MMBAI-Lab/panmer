@@ -164,6 +164,5 @@ repository") together with:
 ## License
 
 Code: [MIT](LICENSE), copyright (C) 2026 Dr Pablo D. Dans, DansLab,
-[www.danslab.xyz](https://www.danslab.xyz); every source file carries its authors, the
-copyright and an SPDX header. Libraries generated with Panmer:
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[www.danslab.xyz](https://www.danslab.xyz); every source file carries a copyright and SPDX
+header. Libraries generated with Panmer: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

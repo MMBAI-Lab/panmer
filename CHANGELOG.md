@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2 (2026-12-14)
+
+No change to the engine. The version number in the code and in the app matches the
+archived release, and the app cites the Zenodo DOI.
+
+## 1.0.1 (2026-12-14)
+
+Same code as 1.0.0. First release archived at Zenodo.
+
 ## 1.0.0 (2026-12-13)
 
 First public release, and the version described in the manuscript.

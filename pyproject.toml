@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "panmer"
-version = "1.0.0"
+version = "1.0.2"
 description = "Equal-length oligonucleotide libraries that cover every k-mer, with positional control and modified bases (modXNA)."
 readme = "README.md"
 license = {text = "MIT"}

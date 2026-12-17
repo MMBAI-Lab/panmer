@@ -11,7 +11,7 @@
   // the theme belongs to the surrounding danslab.xyz page
   try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
-<link rel="stylesheet" href="style.css?v=1.0.2">
+<link rel="stylesheet" href="style.css?v=1.0.3">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8594d692-37a5-43e4-9212-96955ecfe515" data-domains="danslab.xyz,www.danslab.xyz"></script>
 </head>
 <body>
@@ -469,10 +469,13 @@ its parameters. Design is deterministic for a given seed, so the same parameters
 the same library.</p>
 
 <h2 id="doc-cite">Citation and licence</h2>
-<p>Authors: Pablo D. Dans, Fabiana Salazar and Marco Pasi. The source code is at
-<a href="https://github.com/MMBAI-Lab/panmer">github.com/MMBAI-Lab/panmer</a> and is archived at Zenodo,
-<a href="https://doi.org/10.5281/zenodo.25170399">doi:10.5281/zenodo.25170399</a>.
-A manuscript describing Panmer is in preparation. Until it is published, please cite the software together with
+<p>Authors: Pablo D. Dans, Fabiana Salazar and Marco Pasi. Please cite the preprint that describes Panmer:
+Dans, P.D., Salazar, F. and Pasi, M. (2026) Panmer: The k-mer covering problem for nucleic acid duplexes
+using an expanded alphabet. Zenodo,
+<a href="https://doi.org/10.5281/zenodo.25333894">doi:10.5281/zenodo.25333894</a>.
+The source code is at <a href="https://github.com/MMBAI-Lab/panmer">github.com/MMBAI-Lab/panmer</a> and is
+archived at Zenodo, <a href="https://doi.org/10.5281/zenodo.25170399">doi:10.5281/zenodo.25170399</a>.
+Panmer builds on
 <a href="https://doi.org/10.1093/bioinformatics/btt230">Orenstein &amp; Shamir 2013</a>,
 <a href="https://doi.org/10.1093/nar/gkz905">Dans et al. 2019</a> and
 <a href="https://doi.org/10.1038/s41467-026-74390-5">Battistini et al. 2026</a>.
@@ -488,6 +491,6 @@ Code: MIT. Generated libraries: <a href="https://creativecommons.org/licenses/by
     <span>Algorithm: <a href="https://doi.org/10.1093/bioinformatics/btt230" target="_blank" rel="noopener">Orenstein &amp; Shamir 2013</a>, generalised.</span>
   </div>
 </footer>
-<script type="module" src="app.js?v=1.0.2"></script>
+<script type="module" src="app.js?v=1.0.3"></script>
 </body>
 </html>

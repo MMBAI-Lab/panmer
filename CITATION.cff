@@ -26,8 +26,8 @@ keywords:
   - oligonucleotide library design
   - molecular dynamics
   - modified nucleobases
-version: "1.0.2"
-date-released: "2026-12-14"
+version: "1.0.3"
+date-released: "2026-12-17"
 preferred-citation:
   type: unpublished
   title: "Panmer: The k-mer covering problem for nucleic acid duplexes using an expanded alphabet"

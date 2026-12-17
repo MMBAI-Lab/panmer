@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 (2026-12-17)
+
+No change to the engine. The app, the README and CITATION.cff cite the preprint that
+describes Panmer (doi:10.5281/zenodo.25333894).
+
 ## 1.0.2 (2026-12-14)
 
 No change to the engine. The version number in the code and in the app matches the

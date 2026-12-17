@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 """Panmer: equal-length oligonucleotide libraries that cover every k-mer."""
-__version__ = '1.0.2'
+__version__ = '1.0.3'
 
 from .alphabet import DNA, RNA, Alphabet, custom, modxna, with_mods  # noqa: E402,F401
 from .analyze import analyze  # noqa: E402,F401

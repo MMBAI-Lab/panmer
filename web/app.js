@@ -41,7 +41,7 @@ const pending = new Map();
 
 function spawnWorker() {
   if (worker) worker.terminate();
-  worker = new Worker(new URL('worker.js?v=1.0.2', import.meta.url), { type: 'module' });
+  worker = new Worker(new URL('worker.js?v=1.0.3', import.meta.url), { type: 'module' });
   worker.onmessage = (ev) => {
     const d = ev.data;
     if (d.status) return onStatus(d);

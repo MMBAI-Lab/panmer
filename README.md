@@ -143,7 +143,7 @@ Repository layout:
 
 ## Status
 
-Version 1.0.2 includes both design strategies (single master and segments), hard
+Version 1.0.3 includes both design strategies (single master and segments), hard
 constraints, replica mode, analysis, estimates and the FASTA/CSV/JSON exports, all from the
 web interface. See the [changelog](CHANGELOG.md).
 

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use Panmer, please cite it as below, together with the works listed in the README."
+message: "If you use Panmer, please cite the preprint given as the preferred citation, together with the works listed in the README."
 title: "Panmer"
 abstract: "Designs libraries of equal-length DNA or RNA duplexes that together cover every k-mer on both strands, for molecular dynamics. Reports the counting and tiling lower bounds on the number of oligomers, enforces sequence constraints, builds positional replicas of an existing library and supports the modified bases of modXNA. Static web app that runs entirely in the browser (Python via Pyodide)."
 type: software
@@ -28,3 +28,18 @@ keywords:
   - modified nucleobases
 version: "1.0.2"
 date-released: "2026-12-14"
+preferred-citation:
+  type: unpublished
+  title: "Panmer: The k-mer covering problem for nucleic acid duplexes using an expanded alphabet"
+  authors:
+    - family-names: "Dans"
+      given-names: "Pablo D."
+      orcid: "https://orcid.org/0000-0002-5927-372X"
+    - family-names: "Salazar"
+      given-names: "Fabiana"
+    - family-names: "Pasi"
+      given-names: "Marco"
+      orcid: "https://orcid.org/0000-0001-9804-7322"
+  year: 2026
+  doi: "10.5281/zenodo.25333894"
+  notes: "Preprint, Zenodo"

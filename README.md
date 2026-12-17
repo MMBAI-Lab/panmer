@@ -155,11 +155,16 @@ France).
 
 ## Citation
 
-A manuscript describing Panmer is in preparation (Dans, Salazar and Pasi). Until it is
-published, please cite the software, archived at Zenodo:
+Please cite the preprint that describes Panmer:
+
+> Dans, P.D., Salazar, F. and Pasi, M. (2026) Panmer: The k-mer covering problem for nucleic
+> acid duplexes using an expanded alphabet. Zenodo.
+> doi:[10.5281/zenodo.25333894](https://doi.org/10.5281/zenodo.25333894)
+
+The software itself is archived at Zenodo:
 doi:[10.5281/zenodo.25170399](https://doi.org/10.5281/zenodo.25170399) (all versions; each
 release also has its own DOI). See [CITATION.cff](CITATION.cff) or GitHub's "Cite this
-repository", and cite it together with:
+repository". Panmer builds on:
 
 - Orenstein & Shamir, *Bioinformatics* 29:i71 (2013), doi:10.1093/bioinformatics/btt230
 - Dans et al., *Nucleic Acids Res.* 47:11090 (2019), doi:10.1093/nar/gkz905
